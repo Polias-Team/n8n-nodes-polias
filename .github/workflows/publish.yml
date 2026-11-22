@@ -1,4 +1,4 @@
-# Publishes to npm with provenance when a version tag (v*) is pushed. Needs the repository secret NPM_TOKEN.
+# Publishes to npm via Trusted Publishing (OIDC) when a version tag (v*) is pushed. No token needed.
 name: Publish
 on:
   push:
@@ -13,11 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run build
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
