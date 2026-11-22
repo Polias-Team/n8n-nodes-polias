@@ -18,6 +18,8 @@ Search for `n8n-nodes-polias`.
   - **Law** – court decisions and legislation from the EU and European countries, with court, case number, date and source
   - **Official sources** – websites of public authorities in Germany, Austria, Switzerland and the EU
 
+  With *Web* and other areas, the results are shared: each other area gets the count divided by the number of areas (rounded down), web gets the rest. Count 5 with *Web* and *Law* gives 3 web and 2 legal results.
+
   Options: count (1–10), offset, language (German, or English with a focus on technical topics), country, town, safe search, linked sub-pages.
 - **AI Search** – results for AI applications, with licence details per result and, where the licence allows, a longer excerpt. With the area *Law*, the full text is included where the licence allows it.
 - **Get Usage** – searches today and this month and the remaining credit. This does not count as a search.

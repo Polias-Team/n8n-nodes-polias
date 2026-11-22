@@ -1,4 +1,32 @@
-import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+import {
+	NodeConnectionTypes,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type INodeType,
+	type INodeTypeDescription,
+} from 'n8n-workflow';
+
+const COUNT_PARAM: Record<string, string> = { recht: 'recht_count', news: 'news_count' };
+
+/**
+ * Shares the results between web and the other areas. Without explicit shares, the API adds news and
+ * legal results to a web search only when they match the query well. Each other area gets
+ * count / number of areas (rounded down), web gets the rest.
+ */
+async function shareResults(
+	this: IExecuteSingleFunctions,
+	requestOptions: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const areas = this.getNodeParameter('resultFilter', []) as string[];
+	const others = areas.filter((area) => area in COUNT_PARAM);
+	if (!areas.includes('web') || others.length === 0) return requestOptions;
+	const count = this.getNodeParameter('options.count', 10) as number;
+	const share = Math.floor(count / areas.length);
+	if (share < 1) return requestOptions;
+	const qs = { ...(requestOptions.qs ?? {}) };
+	for (const area of others) qs[COUNT_PARAM[area]] = share;
+	return { ...requestOptions, qs };
+}
 
 export class Polias implements INodeType {
 	description: INodeTypeDescription = {
@@ -69,7 +97,7 @@ export class Polias implements INodeType {
 				type: 'multiOptions',
 				default: [],
 				description:
-					'What the search returns. Empty means web search, with matching legal results mixed in. Each area comes as its own block. At most 10 results per request, however many areas you choose.',
+					'What the search returns. Empty means web search, with matching legal results mixed in. Each area comes as its own block. At most 10 results per request, however many areas you choose: with Web and other areas, each other area gets Count divided by the number of areas (rounded down) and Web gets the rest, e.g. Count 5 with Web and Law gives 3 web and 2 legal results.',
 				displayOptions: { show: { operation: ['search'] } },
 				options: [
 					{ name: 'Web', value: 'web' },
@@ -82,6 +110,7 @@ export class Polias implements INodeType {
 						type: 'query',
 						property: 'result_filter',
 						value: '={{ $value.length ? $value.join(",") : undefined }}',
+						preSend: [shareResults],
 					},
 				},
 			},
