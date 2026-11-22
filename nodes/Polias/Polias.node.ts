@@ -1,0 +1,194 @@
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+
+export class Polias implements INodeType {
+	description: INodeTypeDescription = {
+		displayName: 'Polias',
+		name: 'polias',
+		icon: { light: 'file:polias.svg', dark: 'file:polias.svg' },
+		group: ['input'],
+		version: 1,
+		subtitle: '={{$parameter["operation"]}}',
+		description: 'Search the web, news, official sources and law with Polias',
+		defaults: { name: 'Polias' },
+		usableAsTool: true,
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
+		credentials: [{ name: 'poliasApi', required: true }],
+		requestDefaults: {
+			baseURL: 'https://api.polias.eu/v1',
+			headers: { Accept: 'application/json' },
+		},
+		properties: [
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				default: 'search',
+				options: [
+					{
+						name: 'Search',
+						value: 'search',
+						action: 'Search the web news official sources or law',
+						description: 'Results with title, URL and a short snippet',
+						routing: { request: { method: 'GET', url: '/search' } },
+					},
+					{
+						name: 'AI Search',
+						value: 'ki',
+						action: 'Search with excerpts and licence details for AI',
+						description:
+							'Results for AI applications: licence details per result and, where the licence allows, a longer excerpt',
+						routing: { request: { method: 'GET', url: '/ki' } },
+					},
+					{
+						name: 'Get Usage',
+						value: 'usage',
+						action: 'Get searches today this month and remaining credit',
+						description: 'Free, does not count as a search',
+						routing: { request: { method: 'GET', url: '/usage' } },
+					},
+				],
+			},
+
+			// ── Search and AI Search ─────────────────────────────────────────────
+			{
+				displayName: 'Query',
+				name: 'q',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'e.g. Kündigung Eigenbedarf',
+				description: 'Search query, up to 200 characters. Case numbers, ECLI and citations work too.',
+				displayOptions: { show: { operation: ['search', 'ki'] } },
+				routing: { send: { type: 'query', property: 'q' } },
+			},
+			{
+				displayName: 'Areas',
+				name: 'resultFilter',
+				type: 'multiOptions',
+				default: [],
+				description:
+					'What the search returns. Empty means web search, with matching legal results mixed in. Each area comes as its own block. At most 10 results per request, however many areas you choose.',
+				displayOptions: { show: { operation: ['search'] } },
+				options: [
+					{ name: 'Web', value: 'web' },
+					{ name: 'News (Last 30 Days)', value: 'news' },
+					{ name: 'Law', value: 'recht' },
+					{ name: 'Official Sources', value: 'amtlich', description: 'Not together with Web' },
+				],
+				routing: {
+					send: {
+						type: 'query',
+						property: 'result_filter',
+						value: '={{ $value.length ? $value.join(",") : undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Areas',
+				name: 'scope',
+				type: 'multiOptions',
+				default: [],
+				description: 'Which blocks the AI search returns. Empty means web and news.',
+				displayOptions: { show: { operation: ['ki'] } },
+				options: [
+					{ name: 'Web', value: 'web' },
+					{ name: 'News', value: 'news' },
+					{ name: 'Law (With Full Text Where the Licence Allows)', value: 'legal' },
+				],
+				routing: {
+					send: {
+						type: 'query',
+						property: 'scope',
+						value: '={{ $value.length ? $value.join(",") : undefined }}',
+					},
+				},
+			},
+			{
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				displayOptions: { show: { operation: ['search', 'ki'] } },
+				options: [
+					{
+						displayName: 'Count',
+						name: 'count',
+						type: 'number',
+						typeOptions: { minValue: 1, maxValue: 10 },
+						default: 10,
+						description: 'Results per request (1–10)',
+						routing: { send: { type: 'query', property: 'count' } },
+					},
+					{
+						displayName: 'Country',
+						name: 'land',
+						type: 'options',
+						default: 'de',
+						description: 'Prefer results from this country',
+						options: [
+							{ name: 'Austria', value: 'at' },
+							{ name: 'Germany', value: 'de' },
+							{ name: 'Switzerland', value: 'ch' },
+						],
+						routing: { send: { type: 'query', property: 'land' } },
+					},
+					{
+						displayName: 'Include Linked Sub-Pages',
+						name: 'links',
+						type: 'boolean',
+						default: false,
+						description: 'Whether to also return the sub-pages each result links to (Search only)',
+						routing: {
+							send: { type: 'query', property: 'links', value: '={{ $value ? 1 : undefined }}' },
+						},
+					},
+					{
+						displayName: 'Language',
+						name: 'lang',
+						type: 'options',
+						default: 'de',
+						description:
+							'Index language. English focuses on technical topics (developer documentation, software, IT) and English Wikipedia.',
+						options: [
+							{ name: 'German', value: 'de' },
+							{ name: 'English', value: 'en' },
+						],
+						routing: { send: { type: 'query', property: 'lang' } },
+					},
+					{
+						displayName: 'Offset',
+						name: 'offset',
+						type: 'number',
+						typeOptions: { minValue: 0, maxValue: 90 },
+						default: 0,
+						description: 'Start at this result (page 2 = 10)',
+						routing: { send: { type: 'query', property: 'offset' } },
+					},
+					{
+						displayName: 'Safe Search',
+						name: 'safe',
+						type: 'boolean',
+						default: true,
+						description: 'Whether the safe search filter is on',
+						routing: {
+							send: { type: 'query', property: 'safe', value: '={{ $value ? undefined : 0 }}' },
+						},
+					},
+					{
+						displayName: 'Town',
+						name: 'ort',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. Freiburg im Breisgau',
+						description:
+							'A municipality in Germany, Austria or Switzerland; works as if it were in the query (German only)',
+						routing: { send: { type: 'query', property: 'ort' } },
+					},
+				],
+			},
+		],
+	};
+}
