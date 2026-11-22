@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-polias",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Polias search for n8n: web, news, official sources and law from an EU-hosted index",
   "license": "MIT",
   "homepage": "https://api.polias.eu/",
@@ -17,17 +17,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Polias-Team/n8n-nodes-polias.git"
+    "url": "git+https://github.com/Polias-Team/n8n-nodes-polias.git"
   },
   "scripts": {
     "build": "n8n-node build",
+    "build:watch": "tsc --watch",
     "dev": "n8n-node dev",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
-    "release": "n8n-node release"
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.tsbuildinfo"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
