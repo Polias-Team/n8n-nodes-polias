@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-polias",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Polias search for n8n: web, news, official sources and law from an EU-hosted index",
   "license": "MIT",
   "homepage": "https://api.polias.eu/",

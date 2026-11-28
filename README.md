@@ -3,7 +3,7 @@
 This is an n8n community node for [Polias](https://api.polias.eu/), a search engine with its own index, hosted in the EU.
 Use it in workflows or as a tool for an AI Agent.
 
-[Installation](#installation) · [Operations](#operations) · [Credentials](#credentials) · [Compatibility](#compatibility) · [Resources](#resources)
+[Installation](#installation) · [Operations](#operations) · [Usage example](#usage-example) · [Credentials](#credentials) · [Compatibility](#compatibility) · [Resources](#resources)
 
 ## Installation
 
@@ -25,6 +25,42 @@ Search for `n8n-nodes-polias`.
 - **Get Usage** – searches today and this month and the remaining credit. This does not count as a search.
 
 The node can be used as a tool by the n8n AI Agent.
+
+## Usage example
+
+Add the **Polias** node, choose the operation **Search** and set:
+
+- **Query**: `renewable energy subsidies Germany`
+- **Areas**: *Web*
+- **Options**: Count `2`, Language *English*
+
+The node returns one item with the results (shortened):
+
+```json
+{
+  "query": "renewable energy subsidies Germany",
+  "lang": "en",
+  "results": [
+    {
+      "position": 1,
+      "title": "Renewable energy funding programmes",
+      "url": "https://www.example.org/renewable-energy-funding",
+      "snippet": "Overview of grants and low-interest loans for solar, wind and heat pumps ...",
+      "hostname": "www.example.org"
+    },
+    {
+      "position": 2,
+      "title": "Renewable Energy Sources Act",
+      "url": "https://www.example.com/renewable-energy-sources-act",
+      "snippet": "The act sets the rules for feed-in tariffs and market premiums ...",
+      "hostname": "www.example.com"
+    }
+  ],
+  "usage": { "today": 12, "month": 340 }
+}
+```
+
+In a following node, use `{{ $json.results[0].url }}` for the first link. As a tool for the AI Agent, the node takes the query from the agent.
 
 ## Credentials
 
