@@ -175,10 +175,10 @@ export class Polias implements INodeType {
 						default: 'de',
 						displayOptions: { show: { '/operation': ['search'] } },
 						description:
-							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Belgium uses the Dutch index. Choose United States for searches in English. Official Sources: not Belgium and United States. News: not Estonia and Latvia.',
+							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Choose United States for searches in English. Official Sources: not United States. News: not Estonia and Latvia.',
 						options: [
 							{ name: 'Austria', value: 'at' },
-							{ name: 'Belgium', value: 'be' },
+							{ name: 'Belgium (News Only)', value: 'be' },
 							{ name: 'Denmark', value: 'dk' },
 							{ name: 'Estonia', value: 'ee' },
 							{ name: 'Finland', value: 'fi' },
