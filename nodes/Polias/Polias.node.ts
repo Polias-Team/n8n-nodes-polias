@@ -30,8 +30,8 @@ async function shareResults(
 }
 
 /**
- * Sends the chosen country as `country`, which selects the index of that country. Germany, Austria and
- * Switzerland share one index; there, `land` additionally prefers results from the chosen country.
+ * Sends the chosen country as `country`. For Germany, Austria and Switzerland, pages from the
+ * chosen country are preferred.
  */
 async function selectCountry(
 	this: IExecuteSingleFunctions,
@@ -41,7 +41,6 @@ async function selectCountry(
 	const code = read('options.countryCode') || read('options.land');
 	if (!code) return requestOptions;
 	const qs = { ...(requestOptions.qs ?? {}), country: code.toUpperCase() } as IDataObject;
-	if (['de', 'at', 'ch'].includes(code)) qs.land = code;
 	return { ...requestOptions, qs };
 }
 
@@ -175,7 +174,7 @@ export class Polias implements INodeType {
 						default: 'de',
 						displayOptions: { show: { '/operation': ['search'] } },
 						description:
-							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Choose United States for searches in English. Official Sources: not United States. News: not Estonia and Latvia.',
+							'Search in this country. For Germany, Austria and Switzerland, pages from the chosen country are preferred. Choose Ireland for searches in English. The countries for News and Official Sources are listed at https://api.polias.eu/search.',
 						options: [
 							{ name: 'Austria', value: 'at' },
 							{ name: 'Belgium (News Only)', value: 'be' },
@@ -183,6 +182,7 @@ export class Polias implements INodeType {
 							{ name: 'Estonia', value: 'ee' },
 							{ name: 'Finland', value: 'fi' },
 							{ name: 'Germany', value: 'de' },
+							{ name: 'Ireland', value: 'ie' },
 							{ name: 'Italy (News Only)', value: 'it' },
 							{ name: 'Latvia', value: 'lv' },
 							{ name: 'Liechtenstein', value: 'li' },
@@ -191,7 +191,7 @@ export class Polias implements INodeType {
 							{ name: 'Poland (News Only)', value: 'pl' },
 							{ name: 'Sweden', value: 'se' },
 							{ name: 'Switzerland', value: 'ch' },
-							{ name: 'United States', value: 'us' },
+							{ name: 'United States (News Only)', value: 'us' },
 						],
 						routing: { send: { preSend: [selectCountry] } },
 					},
@@ -202,14 +202,20 @@ export class Polias implements INodeType {
 						default: 'de',
 						displayOptions: { show: { '/operation': ['ki'] } },
 						description:
-							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Choose United States for searches in English.',
+							'Search in this country. For Germany, Austria and Switzerland, pages from the chosen country are preferred. Choose Ireland for searches in English.',
 						options: [
 							{ name: 'Austria', value: 'at' },
+							{ name: 'Denmark', value: 'dk' },
+							{ name: 'Estonia', value: 'ee' },
+							{ name: 'Finland', value: 'fi' },
 							{ name: 'Germany', value: 'de' },
+							{ name: 'Ireland', value: 'ie' },
+							{ name: 'Latvia', value: 'lv' },
 							{ name: 'Liechtenstein', value: 'li' },
+							{ name: 'Netherlands', value: 'nl' },
+							{ name: 'Norway', value: 'no' },
 							{ name: 'Sweden', value: 'se' },
 							{ name: 'Switzerland', value: 'ch' },
-							{ name: 'United States', value: 'us' },
 						],
 						routing: { send: { preSend: [selectCountry] } },
 					},
@@ -240,7 +246,7 @@ export class Polias implements INodeType {
 						type: 'options',
 						default: 'de',
 						description:
-							'Older option that still works. Use Country instead: if both are set, Language wins.',
+							'Older option that still works. Use Country instead: if both are set, Country is used.',
 						options: [
 							{ name: 'German', value: 'de' },
 							{ name: 'English', value: 'en' },

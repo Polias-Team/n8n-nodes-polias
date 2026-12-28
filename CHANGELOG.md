@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- Ireland is available in the Country list, for searches in English.
+- AI Search: Denmark, Estonia, Finland, Ireland, Latvia, the Netherlands and Norway are available too.
+- United States is available for news only. Existing workflows keep working.
+- If both Country and Language are set, Country is used.
+
 ## 0.2.1
 
 - Belgium is available for news only.

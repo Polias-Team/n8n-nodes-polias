@@ -16,11 +16,11 @@ Search for `n8n-nodes-polias`.
   - **Web**
   - **News** from the last 30 days
   - **Law** – court decisions and legislation from the EU and European countries, with court, case number, date and source
-  - **Official sources** – websites of public authorities in Germany, Austria, Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia and Latvia, and of the EU
+  - **Official sources** – websites of public authorities ([available countries](https://api.polias.eu/search))
 
   With *Web* and other areas, the results are shared: each other area gets the count divided by the number of areas (rounded down), web gets the rest. Count 5 with *Web* and *Law* gives 3 web and 2 legal results.
 
-  Options: count (1–10), offset, country (Germany, Austria and Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia or Latvia; United States for searches in English; also Belgium, Italy and Poland for news), town, safe search, linked sub-pages.
+  Options: count (1–10), offset, country (Germany, Austria and Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia or Latvia; Ireland for searches in English; also Belgium, Italy, Poland and the United States for news; for law Germany, Austria, Switzerland, Ireland and the Netherlands, or `EU`, `ES` and `FR` as country code), town, safe search, linked sub-pages.
 - **AI Search** – results for AI applications, with licence details per result and, where the licence allows, a longer excerpt. With the area *Law*, the full text is included where the licence allows it.
 - **Get Usage** – searches today and this month and the remaining credit. This does not count as a search.
 
@@ -30,29 +30,29 @@ The node can be used as a tool by the n8n AI Agent.
 
 Add the **Polias** node, choose the operation **Search** and set:
 
-- **Query**: `renewable energy subsidies Germany`
+- **Query**: `home energy grants`
 - **Areas**: *Web*
-- **Options**: Count `2`, Country *United States*
+- **Options**: Count `2`, Country *Ireland*
 
 The node returns one item with the results (shortened):
 
 ```json
 {
-  "query": "renewable energy subsidies Germany",
+  "query": "home energy grants",
   "lang": "en",
   "results": [
     {
       "position": 1,
-      "title": "Renewable energy funding programmes",
-      "url": "https://www.example.org/renewable-energy-funding",
-      "snippet": "Overview of grants and low-interest loans for solar, wind and heat pumps ...",
+      "title": "Home energy grants",
+      "url": "https://www.example.org/home-energy-grants",
+      "snippet": "Overview of grants for insulation, heat pumps and solar panels ...",
       "hostname": "www.example.org"
     },
     {
       "position": 2,
-      "title": "Renewable Energy Sources Act",
-      "url": "https://www.example.com/renewable-energy-sources-act",
-      "snippet": "The act sets the rules for feed-in tariffs and market premiums ...",
+      "title": "How to apply for a home energy grant",
+      "url": "https://www.example.com/apply-energy-grant",
+      "snippet": "Who can apply, which documents you need and how long it takes ...",
       "hostname": "www.example.com"
     }
   ],
