@@ -1,5 +1,6 @@
 import {
 	NodeConnectionTypes,
+	type IDataObject,
 	type IExecuteSingleFunctions,
 	type IHttpRequestOptions,
 	type INodeType,
@@ -25,6 +26,22 @@ async function shareResults(
 	if (share < 1) return requestOptions;
 	const qs = { ...(requestOptions.qs ?? {}) };
 	for (const area of others) qs[COUNT_PARAM[area]] = share;
+	return { ...requestOptions, qs };
+}
+
+/**
+ * Sends the chosen country as `country`, which selects the index of that country. Germany, Austria and
+ * Switzerland share one index; there, `land` additionally prefers results from the chosen country.
+ */
+async function selectCountry(
+	this: IExecuteSingleFunctions,
+	requestOptions: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const read = (name: string) => String(this.getNodeParameter(name, '') ?? '').trim().toLowerCase();
+	const code = read('options.countryCode') || read('options.land');
+	if (!code) return requestOptions;
+	const qs = { ...(requestOptions.qs ?? {}), country: code.toUpperCase() } as IDataObject;
+	if (['de', 'at', 'ch'].includes(code)) qs.land = code;
 	return { ...requestOptions, qs };
 }
 
@@ -156,13 +173,56 @@ export class Polias implements INodeType {
 						name: 'land',
 						type: 'options',
 						default: 'de',
-						description: 'Prefer results from this country',
+						displayOptions: { show: { '/operation': ['search'] } },
+						description:
+							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Belgium uses the Dutch index. Choose United States for searches in English. Official Sources: not Belgium and United States. News: not Estonia and Latvia.',
+						options: [
+							{ name: 'Austria', value: 'at' },
+							{ name: 'Belgium', value: 'be' },
+							{ name: 'Denmark', value: 'dk' },
+							{ name: 'Estonia', value: 'ee' },
+							{ name: 'Finland', value: 'fi' },
+							{ name: 'Germany', value: 'de' },
+							{ name: 'Italy (News Only)', value: 'it' },
+							{ name: 'Latvia', value: 'lv' },
+							{ name: 'Liechtenstein', value: 'li' },
+							{ name: 'Netherlands', value: 'nl' },
+							{ name: 'Norway', value: 'no' },
+							{ name: 'Poland (News Only)', value: 'pl' },
+							{ name: 'Sweden', value: 'se' },
+							{ name: 'Switzerland', value: 'ch' },
+							{ name: 'United States', value: 'us' },
+						],
+						routing: { send: { preSend: [selectCountry] } },
+					},
+					{
+						displayName: 'Country',
+						name: 'land',
+						type: 'options',
+						default: 'de',
+						displayOptions: { show: { '/operation': ['ki'] } },
+						description:
+							'Search the index of this country. Germany, Austria and Switzerland share one index and prefer results from the chosen country. Choose United States for searches in English.',
 						options: [
 							{ name: 'Austria', value: 'at' },
 							{ name: 'Germany', value: 'de' },
+							{ name: 'Liechtenstein', value: 'li' },
+							{ name: 'Sweden', value: 'se' },
 							{ name: 'Switzerland', value: 'ch' },
+							{ name: 'United States', value: 'us' },
 						],
-						routing: { send: { type: 'query', property: 'land' } },
+						routing: { send: { preSend: [selectCountry] } },
+					},
+					{
+						displayName: 'Country Code',
+						name: 'countryCode',
+						type: 'string',
+						default: '',
+						placeholder: 'e.g. NL',
+						displayOptions: { show: { '/operation': ['search', 'ki'] } },
+						description:
+							'Two-letter code of a country that is not in the Country list yet. If both are set, Country Code is used.',
+						routing: { send: { preSend: [selectCountry] } },
 					},
 					{
 						displayName: 'Include Linked Sub-Pages',
@@ -180,7 +240,7 @@ export class Polias implements INodeType {
 						type: 'options',
 						default: 'de',
 						description:
-							'Index language. English focuses on technical topics (developer documentation, software, IT) and English Wikipedia.',
+							'Older option that still works. Use Country instead: if both are set, Language wins.',
 						options: [
 							{ name: 'German', value: 'de' },
 							{ name: 'English', value: 'en' },

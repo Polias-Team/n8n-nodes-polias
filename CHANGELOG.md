@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Country now selects the index of that country (`country=`). New: Netherlands, Belgium, Sweden, Denmark, Norway, Finland, Estonia and Latvia, the United States for searches in English, and Italy and Poland for news. Belgium uses the Dutch index. Germany, Austria and Switzerland still prefer results from the chosen country.
+- Country Code accepts any two-letter code, so countries added later work without an update of the node.
+- Language stays available for existing workflows.
+
 ## 0.1.3
 
 - English placeholder in the Query field; the node subtitle shows the operation name.
