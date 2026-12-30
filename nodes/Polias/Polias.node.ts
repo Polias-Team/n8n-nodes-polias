@@ -178,6 +178,7 @@ export class Polias implements INodeType {
 						options: [
 							{ name: 'Austria', value: 'at' },
 							{ name: 'Belgium (News Only)', value: 'be' },
+							{ name: 'Bulgaria', value: 'bg' },
 							{ name: 'Denmark', value: 'dk' },
 							{ name: 'Estonia', value: 'ee' },
 							{ name: 'Finland', value: 'fi' },
@@ -186,6 +187,7 @@ export class Polias implements INodeType {
 							{ name: 'Italy (News Only)', value: 'it' },
 							{ name: 'Latvia', value: 'lv' },
 							{ name: 'Liechtenstein', value: 'li' },
+							{ name: 'Lithuania', value: 'lt' },
 							{ name: 'Netherlands', value: 'nl' },
 							{ name: 'Norway', value: 'no' },
 							{ name: 'Poland (News Only)', value: 'pl' },
@@ -205,6 +207,7 @@ export class Polias implements INodeType {
 							'Search in this country. For Germany, Austria and Switzerland, pages from the chosen country are preferred. Choose Ireland for searches in English.',
 						options: [
 							{ name: 'Austria', value: 'at' },
+							{ name: 'Bulgaria', value: 'bg' },
 							{ name: 'Denmark', value: 'dk' },
 							{ name: 'Estonia', value: 'ee' },
 							{ name: 'Finland', value: 'fi' },
@@ -212,6 +215,7 @@ export class Polias implements INodeType {
 							{ name: 'Ireland', value: 'ie' },
 							{ name: 'Latvia', value: 'lv' },
 							{ name: 'Liechtenstein', value: 'li' },
+							{ name: 'Lithuania', value: 'lt' },
 							{ name: 'Netherlands', value: 'nl' },
 							{ name: 'Norway', value: 'no' },
 							{ name: 'Sweden', value: 'se' },

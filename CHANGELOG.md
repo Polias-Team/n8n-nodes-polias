@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- Bulgaria and Lithuania are available in the Country list, for web search, AI Search and official sources.
+
 ## 0.2.2
 
 - Ireland is available in the Country list, for searches in English.

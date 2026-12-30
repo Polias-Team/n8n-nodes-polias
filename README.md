@@ -20,7 +20,7 @@ Search for `n8n-nodes-polias`.
 
   With *Web* and other areas, the results are shared: each other area gets the count divided by the number of areas (rounded down), web gets the rest. Count 5 with *Web* and *Law* gives 3 web and 2 legal results.
 
-  Options: count (1–10), offset, country (Germany, Austria and Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia or Latvia; Ireland for searches in English; also Belgium, Italy, Poland and the United States for news; for law Germany, Austria, Switzerland, Ireland and the Netherlands, or `EU`, `ES` and `FR` as country code), town, safe search, linked sub-pages.
+  Options: count (1–10), offset, country (Germany, Austria and Switzerland, the Netherlands, Sweden, Denmark, Norway, Finland, Estonia, Latvia, Lithuania or Bulgaria; Ireland for searches in English; also Belgium, Italy, Poland and the United States for news; for law Germany, Austria, Switzerland, Ireland and the Netherlands, or `EU`, `ES` and `FR` as country code), town, safe search, linked sub-pages.
 - **AI Search** – results for AI applications, with licence details per result and, where the licence allows, a longer excerpt. With the area *Law*, the full text is included where the licence allows it.
 - **Get Usage** – searches today and this month and the remaining credit. This does not count as a search.
 
