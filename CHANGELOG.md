@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Poland is available in the Country list for web search, AI Search and official sources, not only for news.
+
 ## 0.2.3
 
 - Bulgaria and Lithuania are available in the Country list, for web search, AI Search and official sources.
